@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>张嘉柠 | 个人简介</title>
+  <style>
+    :root {
+      --bg-top: #463175;
+      --bg-mid: #3f5fa0;
+      --bg-bottom: #253a6f;
+      --card: rgba(30, 38, 72, 0.68);
+      --text: #f3f4ff;
+      --sub: #d5d8f2;
+      --primary: #ff9ed2;
+      --line: rgba(198, 188, 255, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 34px 20px 60px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -24px;
+      background: url("./beijing.jpg") center / cover no-repeat;
+      filter: blur(6px) brightness(0.62) saturate(1.08);
+      transform: scale(1.06);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 180, 235, 0.2), transparent 34%),
+        radial-gradient(circle at 85% 24%, rgba(165, 225, 255, 0.16), transparent 32%),
+        linear-gradient(160deg, rgba(32, 40, 82, 0.4), rgba(24, 32, 66, 0.5));
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .mouse-light {
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      left: 0;
+      top: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 211, 243, 0.34) 0%, rgba(255, 211, 243, 0) 68%);
+      filter: blur(14px);
+      transform: translate3d(-180px, -180px, 0);
+      transition: opacity 0.25s ease;
+      opacity: 0.95;
+      z-index: 0;
+    }
+
+    .source-link {
+      position: fixed;
+      left: 10px;
+      top: 9px;
+      z-index: 3;
+      font-size: 10px;
+      text-decoration: none;
+      color: rgba(217, 212, 236, 0.72);
+      background: rgba(20, 26, 52, 0.32);
+      border: 1px solid rgba(188, 182, 219, 0.2);
+      border-radius: 999px;
+      padding: 3px 7px;
+      backdrop-filter: blur(2px);
+      opacity: 0.75;
+    }
+
+    .source-link:hover {
+      color: #ffffff;
+      background: rgba(26, 34, 64, 0.62);
+      opacity: 1;
+    }
+
+    .corner-link {
+      position: fixed;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      z-index: 3;
+      font-size: 10px;
+      text-decoration: none;
+      color: rgba(181, 179, 206, 0.72);
+      background: rgba(30, 40, 72, 0.24);
+      border: 1px solid rgba(132, 139, 178, 0.2);
+      border-radius: 999px;
+      padding: 3px 8px;
+      backdrop-filter: blur(2px);
+      opacity: 0.65;
+    }
+
+    .corner-link:hover {
+      color: #ffffff;
+      background: rgba(37, 49, 88, 0.5);
+      opacity: 1;
+    }
+
+    .wrapper {
+      width: min(1140px, 100%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      width: min(980px, 100%);
+      margin: 0 auto 14px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(13, 18, 40, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(6px);
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .menu {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #e8ebff;
+      font-size: 14px;
+    }
+
+    .menu a:hover {
+      color: #ffffff;
+    }
+
+    .card {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 70px rgba(9, 6, 28, 0.5);
+      backdrop-filter: blur(6px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 22px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 172, 226, 0.45), transparent 35%),
+        radial-gradient(circle at 80% 90%, rgba(143, 209, 255, 0.34), transparent 36%);
+      filter: blur(20px);
+      opacity: 0.5;
+      animation: glowBreath 4.5s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1.5fr 0.9fr;
+      gap: 16px;
+      align-items: center;
+      padding: 8px 2px 4px;
+    }
+
+    .hero-left .badge {
+      margin-top: 0;
+      margin-bottom: 10px;
+      background: rgba(122, 215, 255, 0.25);
+      color: #dff5ff;
+      border: 1px solid rgba(122, 215, 255, 0.35);
+    }
+
+    .name {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.15;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      color: #3d0d2b;
+      background: var(--primary);
+      font-weight: 700;
+    }
+
+    .intro {
+      margin-top: 6px;
+      color: var(--sub);
+      font-size: 20px;
+      line-height: 1.45;
+    }
+
+    .sub-intro {
+      margin-top: 8px;
+      color: var(--sub);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .hero-right {
+      border: 1px solid rgba(190, 198, 255, 0.2);
+      border-radius: 16px;
+      background: rgba(21, 29, 58, 0.56);
+      display: grid;
+      place-items: center;
+      padding: 18px 10px 14px;
+    }
+
+    .avatar {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 210, 235, 0.65);
+      box-shadow: 0 0 25px rgba(255, 172, 226, 0.35);
+    }
+
+    .avatar-text {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #d9dcf6;
+    }
+
+    .quick-nav {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      color: #fff6fd;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 210, 235, 0.4);
+      background: rgba(255, 158, 210, 0.16);
+    }
+
+    .quick-nav a:hover {
+      background: rgba(255, 158, 210, 0.28);
+    }
+
+    .grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: rgba(25, 33, 62, 0.58);
+    }
+
+    .label {
+      color: var(--sub);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .value {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .todo {
+      margin-top: 18px;
+      border-left: 3px solid var(--primary);
+      padding: 8px 0 8px 12px;
+      color: var(--sub);
+      font-size: 15px;
+    }
+
+    .section {
+      margin-top: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: rgba(19, 27, 52, 0.56);
+      box-shadow: 0 0 0 rgba(255, 158, 210, 0.1);
+      animation: panelBreath 5.2s ease-in-out infinite;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: 0.2px;
+    }
+
+    .section p {
+      margin: 0;
+      color: var(--sub);
+      line-height: 1.8;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--sub);
+      line-height: 1.9;
+    }
+
+    .timeline {
+      margin-top: 4px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 170, 255, 0.26);
+      background: rgba(30, 37, 66, 0.62);
+      color: var(--sub);
+    }
+
+    .timeline-item strong {
+      color: var(--text);
+    }
+
+    .contact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-list li {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 170, 255, 0.26);
+      background: rgba(30, 37, 66, 0.62);
+      color: var(--sub);
+    }
+
+    .contact-list a {
+      color: #ffd2eb;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 210, 235, 0.45);
+    }
+
+    .contact-list a:hover {
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .dino-wrap {
+      margin-top: 10px;
+      border: 1px solid rgba(184, 170, 255, 0.26);
+      border-radius: 12px;
+      background: rgba(8, 12, 28, 0.5);
+      overflow: hidden;
+    }
+
+    #dinoGame {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: linear-gradient(180deg, rgba(21, 30, 57, 0.62), rgba(10, 13, 29, 0.9));
+    }
+
+    .dino-tip {
+      padding: 10px 12px;
+      color: var(--sub);
+      font-size: 13px;
+      border-top: 1px solid rgba(184, 170, 255, 0.2);
+    }
+
+    .mini-contact {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .mini-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-size: 14px;
+      color: #ffe8f6;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(2px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .mini-icon:hover {
+      transform: translateY(-1px) scale(1.04);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes glowBreath {
+      0%, 100% {
+        opacity: 0.42;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.82;
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes panelBreath {
+      0%, 100% {
+        box-shadow: 0 0 0 rgba(255, 158, 210, 0.05);
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(255, 158, 210, 0.2);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 10px 12px;
+      }
+      .brand {
+        font-size: 18px;
+      }
+      .menu {
+        gap: 10px;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="source-link" href="https://www.pixiv.net/artworks/86261533" target="_blank" rel="noopener noreferrer">P</a>
+  <a class="corner-link" href="https://www.touchgal.top/" target="_blank" rel="noopener noreferrer">T</a>
+  <div class="wrapper">
+    <header class="topbar">
+      <h1 class="brand">JIA NING</h1>
+      <nav class="menu">
+        <a href="#about">设定</a>
+        <a href="#roadmap">Engine</a>
+        <a href="#projects">作品</a>
+        <a href="#contact">联络</a>
+      </nav>
+    </header>
+
+    <main class="card">
+      <div class="mini-contact">
+        <a class="mini-icon" href="https://github.com/1521a" target="_blank" rel="noopener noreferrer" title="GitHub">G</a>
+        <a class="mini-icon" href="#contact" title="QQ: 778735465">Q</a>
+      </div>
+
+      <section class="hero">
+        <div class="hero-left">
+          <span class="badge">NEXT GENERATION WEB PAGE</span>
+          <h1 class="name">张嘉柠</h1>
+          <p class="intro">Code with style, build with Python.</p>
+          <p class="sub-intro">
+            我是一名计算机类在校生，主攻 Python 全栈方向，正在通过自动化、数据爬取与可视化等项目持续提升工程能力。
+          </p>
+        </div>
+        <div class="hero-right">
+          <img class="avatar" src="./beijing.jpg" alt="个人头像">
+          <div class="avatar-text">我的头像</div>
+        </div>
+      </section>
+
+      <nav class="quick-nav">
+        <a href="#about">关于我</a>
+        <a href="#roadmap">学习路线</a>
+        <a href="#projects">学习项目</a>
+        <a href="#contact">联系我</a>
+      </nav>
+
+      <section class="grid" id="about">
+        <article class="item">
+          <div class="label">学校</div>
+          <div class="value">大连海事大学</div>
+        </article>
+        <article class="item">
+          <div class="label">技术方向</div>
+          <div class="value">Python 全栈开发</div>
+        </article>
+        <article class="item">
+          <div class="label">专业类型</div>
+          <div class="value">计算机类专业</div>
+        </article>
+        <article class="item">
+          <div class="label">当前状态</div>
+          <div class="value">在校学习中</div>
+        </article>
+        <article class="item">
+          <div class="label">关键词</div>
+          <div class="value">持续学习</div>
+        </article>
+        <article class="item">
+          <div class="label">工程协作</div>
+          <div class="value">会一点 Git</div>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>技术方向</h2>
+        <p>
+          以 Python 为核心，正在向全栈方向系统发展，关注后端服务设计、数据库建模、
+          API 开发与前端页面联动，注重从“能跑”到“可维护”的工程思路。
+        </p>
+      </section>
+
+      <section class="section" id="roadmap">
+        <h2>学习路线</h2>
+        <ul class="list">
+          <li>后端：Flask / FastAPI、RESTful API、认证与权限控制。</li>
+          <li>数据库：MySQL、Redis，掌握基础的索引与性能优化思路。</li>
+          <li>前端：HTML / CSS / JavaScript，能够完成业务页面与接口联调。</li>
+          <li>工程化：Git 协作（目前会一点）、日志与异常处理、可读性与模块化设计。</li>
+        </ul>
+      </section>
+
+      <section class="section" id="projects">
+        <h2>学习项目</h2>
+        <ul class="list">
+          <li>配置过自动化脚本：用于重复流程处理与效率提升。</li>
+          <li>数据爬取与可视化：完成数据采集、整理和图表展示的基础实践。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>成长时间线</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <strong>阶段一</strong>：夯实 Python 语法、数据结构、面向对象与常用库。
+          </div>
+          <div class="timeline-item">
+            <strong>阶段二</strong>：独立完成脚本类工具和小型后端接口项目。
+          </div>
+          <div class="timeline-item">
+            <strong>阶段三</strong>：向全栈项目推进，完善前后端协同与部署实践。
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <h2>联系方式与主页</h2>
+        <ul class="contact-list">
+          <li>GitHub：<a href="https://github.com/1521a" target="_blank" rel="noopener noreferrer">@1521a</a></li>
+          <li>QQ：<strong>778735465</strong></li>
+        </ul>
+      </section>
+
+      <section class="section" id="dino">
+        <h2>小游戏</h2>
+        <div class="dino-wrap">
+          <canvas id="dinoGame" width="920" height="220"></canvas>
+          <div class="dino-tip">玩法：先按 <strong>空格</strong> 开始，开始后按 <strong>空格</strong> / <strong>W</strong> / <strong>↑</strong> 跳跃。失败后按 <strong>R</strong> 立即重开。</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <div class="mouse-light" id="mouseLight"></div>
+  <script>
+    (function () {
+      const light = document.getElementById("mouseLight");
+      if (!light) return;
+      const HALF_SIZE = 180;
+
+      const moveLight = (x, y) => {
+        light.style.transform = `translate3d(${x - HALF_SIZE}px, ${y - HALF_SIZE}px, 0)`;
+      };
+
+      window.addEventListener("mousemove", (e) => {
+        moveLight(e.clientX, e.clientY);
+        light.style.opacity = "0.95";
+      });
+
+      window.addEventListener("touchmove", (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        const touch = e.touches[0];
+        moveLight(touch.clientX, touch.clientY);
+      }, { passive: true });
+
+      window.addEventListener("mouseleave", () => {
+        light.style.opacity = "0.25";
+      });
+    })();
+
+    (function () {
+      const canvas = document.getElementById("dinoGame");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const groundY = canvas.height - 34;
+      const gravity = 0.28;
+      const jumpPower = -8.8;
+
+      const player = {
+        x: 70,
+        y: groundY - 42,
+        w: 32,
+        h: 42,
+        vy: 0,
+        jumping: false
+      };
+
+      const state = {
+        obstacles: [],
+        speed: 2.1,
+        spawnTick: 0,
+        score: 0,
+        over: false,
+        started: false
+      };
+
+      const rand = (min, max) => Math.random() * (max - min) + min;
+
+      function resetGame() {
+        state.obstacles = [];
+        state.speed = 2.1;
+        state.spawnTick = 0;
+        state.score = 0;
+        state.over = false;
+        state.started = false;
+        player.y = groundY - player.h;
+        player.vy = 0;
+        player.jumping = false;
+      }
+
+      function jump() {
+        if (state.over || !state.started) return;
+        if (!player.jumping) {
+          player.vy = jumpPower;
+          player.jumping = true;
+        }
+      }
+
+      function addObstacle() {
+        const h = rand(24, 44);
+        const w = rand(16, 24);
+        state.obstacles.push({
+          x: canvas.width + 8,
+          y: groundY - h,
+          w,
+          h
+        });
+      }
+
+      function hit(a, b) {
+        return !(
+          a.x + a.w < b.x ||
+          a.x > b.x + b.w ||
+          a.y + a.h < b.y ||
+          a.y > b.y + b.h
+        );
+      }
+
+      function update() {
+        if (state.over || !state.started) return;
+
+        player.vy += gravity;
+        player.y += player.vy;
+        if (player.y >= groundY - player.h) {
+          player.y = groundY - player.h;
+          player.vy = 0;
+          player.jumping = false;
+        }
+
+        state.spawnTick -= 1;
+        if (state.spawnTick <= 0) {
+          addObstacle();
+          state.spawnTick = rand(130, 230);
+        }
+
+        state.speed += 0.00045;
+        state.score += 1;
+
+        for (let i = state.obstacles.length - 1; i >= 0; i -= 1) {
+          const o = state.obstacles[i];
+          o.x -= state.speed;
+          if (o.x + o.w < 0) state.obstacles.splice(i, 1);
+          if (hit(player, o)) state.over = true;
+        }
+      }
+
+      function drawPlayer() {
+        ctx.fillStyle = "#f8d0ff";
+        ctx.fillRect(player.x, player.y, player.w, player.h);
+        ctx.fillStyle = "#221a34";
+        ctx.fillRect(player.x + 20, player.y + 10, 5, 5);
+      }
+
+      function drawObstacle(o) {
+        ctx.fillStyle = "#8ce2ff";
+        ctx.fillRect(o.x, o.y, o.w, o.h);
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "rgba(228, 233, 255, 0.2)";
+        ctx.fillRect(0, groundY, canvas.width, 2);
+
+        drawPlayer();
+        state.obstacles.forEach(drawObstacle);
+
+        ctx.fillStyle = "#ecf0ff";
+        ctx.font = "16px Microsoft YaHei";
+        ctx.fillText(`Score: ${state.score}`, 14, 24);
+
+        if (state.over) {
+          ctx.fillStyle = "rgba(11, 12, 28, 0.6)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 28px Microsoft YaHei";
+          ctx.fillText("Game Over", canvas.width / 2 - 75, canvas.height / 2 - 8);
+          ctx.font = "16px Microsoft YaHei";
+          ctx.fillText("按 R 重开", canvas.width / 2 - 34, canvas.height / 2 + 24);
+        } else if (!state.started) {
+          ctx.fillStyle = "rgba(11, 12, 28, 0.45)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 24px Microsoft YaHei";
+          ctx.fillText("按空格开始", canvas.width / 2 - 62, canvas.height / 2 - 2);
+        }
+      }
+
+      function loop() {
+        update();
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (!state.started && !state.over) {
+            state.started = true;
+            state.spawnTick = rand(150, 240);
+            return;
+          }
+          jump();
+        }
+        if ((e.code === "KeyW" || e.code === "ArrowUp") && state.started) {
+          e.preventDefault();
+          jump();
+        }
+        if (e.code === "KeyR" && state.over) {
+          resetGame();
+          state.started = true;
+          state.spawnTick = rand(150, 240);
+        }
+      });
+
+      canvas.addEventListener("pointerdown", () => {
+        if (state.started) jump();
+      });
+
+      resetGame();
+      loop();
+    })();
+  </script>
+</body>
+</html>
